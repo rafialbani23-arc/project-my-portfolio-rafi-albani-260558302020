@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef } from 'react';
+import Image from 'next/image';
 import { gsap } from 'gsap';
 
 import './MaskedHeading.css';
@@ -71,17 +72,19 @@ const MaskedHeading = ({
   const glyphs = useMemo(() => words.flatMap((word, w) => Array.from(word).map(char => ({ char, w }))), [words]);
 
   const settingsRef = useRef({});
-  settingsRef.current = {
-    fillScale,
-    parallax,
-    drift,
-    hoverZoom,
-    brightness,
-    saturation,
-    grayscale,
-    textScale,
-    spotlight
-  };
+  useLayoutEffect(() => {
+    settingsRef.current = {
+      fillScale,
+      parallax,
+      drift,
+      hoverZoom,
+      brightness,
+      saturation,
+      grayscale,
+      textScale,
+      spotlight
+    };
+  });
 
   const place = useCallback(() => {
     const root = rootRef.current;
@@ -570,9 +573,9 @@ const MaskedHeading = ({
                 loop
                 playsInline
               />
-            ) : (
-              <img className="masked-heading__source" src={src || undefined} alt="" draggable={false} />
-            )}
+            ) : src ? (
+              <Image fill loading="eager" className="masked-heading__source" src={src} alt="" draggable={false} />
+            ) : null}
           </span>
           {tint ? <span className="masked-heading__tint" style={{ background: tint }} /> : null}
           {spotlight ? (

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 import './ShinyText.css';
 
@@ -71,24 +71,26 @@ const ShinyText = ({
   const syncRef = useRef(null);
   const content = children ?? text;
 
-  settingsRef.current = {
-    color,
-    shineColor,
-    speed: Math.max(0.1, speed),
-    delay: Math.max(0, delay),
-    angle,
-    shineWidth: clamp(shineWidth, 2, 200),
-    softness: clamp(softness, 0, 1),
-    bands: clamp(Math.round(bands), 1, 3),
-    glow: clamp(glow, 0, 1),
-    sign: direction === 'right' ? 1 : -1,
-    ease: EASINGS[easing] ?? EASINGS.smooth,
-    trigger: TRIGGERS.includes(trigger) ? trigger : 'loop',
-    yoyo,
-    followPointer,
-    pauseOnHover,
-    disabled
-  };
+  useLayoutEffect(() => {
+    settingsRef.current = {
+      color,
+      shineColor,
+      speed: Math.max(0.1, speed),
+      delay: Math.max(0, delay),
+      angle,
+      shineWidth: clamp(shineWidth, 2, 200),
+      softness: clamp(softness, 0, 1),
+      bands: clamp(Math.round(bands), 1, 3),
+      glow: clamp(glow, 0, 1),
+      sign: direction === 'right' ? 1 : -1,
+      ease: EASINGS[easing] ?? EASINGS.smooth,
+      trigger: TRIGGERS.includes(trigger) ? trigger : 'loop',
+      yoyo,
+      followPointer,
+      pauseOnHover,
+      disabled
+    };
+  });
 
   useEffect(() => {
     syncRef.current?.();

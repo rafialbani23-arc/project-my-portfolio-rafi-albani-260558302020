@@ -32,7 +32,7 @@ async function readComment(request) {
   }
 }
 
-export default {
+const worker = {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname !== "/api/comments" && pathname !== "/api/comments/") {
@@ -69,3 +69,5 @@ export default {
     }
   },
 };
+
+export default worker;

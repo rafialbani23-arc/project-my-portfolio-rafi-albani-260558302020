@@ -1,6 +1,4 @@
-import MaskedHeading from "../../components/MaskedHeading";
 import StrokeText from "../../components/StrokeText";
-import AnimatedHeading from "../../components/AnimatedHeading";
 
 export default function AboutPage() {
   return (

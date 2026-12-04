@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portofolio Rafi Albani Syafarel
 
-## Getting Started
+Situs pribadi Rafi Albani Syafarel, mahasiswa Rekayasa Perangkat Lunak. Halaman utama mengantar pengunjung ke `/portfolio/` untuk melihat profil, proyek, sertifikat, dan CV. Pengunjung juga dapat menyiapkan pesan WhatsApp dan meninggalkan komentar di buku tamu.
 
-First, run the development server:
+## Teknologi
+
+Antarmuka menggunakan Next.js 16 dengan App Router, React 19, TypeScript, dan Tailwind CSS 4. Animasi menggunakan GSAP, Motion, dan WebGL. Next.js mengekspor halaman sebagai file statis. Worker menangani API buku tamu dengan basis data D1.
+
+## Struktur folder
+
+| Lokasi | Isi |
+| --- | --- |
+| `src/app/` | Halaman utama, portfolio, about, projects, skills, contact, serta layout dan CSS global |
+| `src/components/` | Navigasi, galeri, efek animasi, formulir kontak, dan buku tamu |
+| `src/data/` | Daftar proyek, sertifikat, dan tautan sosial |
+| `public/` | Gambar, PDF sertifikat, dan CV yang dapat diunduh |
+| `worker/` | Handler untuk aset statis dan endpoint `/api/comments` |
+| `drizzle/` | Migrasi SQL untuk tabel komentar |
+| `scripts/` | Skrip pengemasan hasil build bersama Worker |
+
+## Menjalankan secara lokal
+
+Gunakan Node.js 22.13 atau lebih baru dan npm. Dari folder yang berisi `package.json`, jalankan:
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [localhost:3000](http://localhost:3000). Server pengembangan menjalankan antarmuka Next.js. Untuk membaca dan menyimpan komentar, jalankan Worker pada origin yang sama dengan situs, hubungkan basis data D1 melalui binding `DB`, dan terapkan `drizzle/0000_guestbook.sql` ke basis data tersebut.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pemeriksaan dan build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+Build menghasilkan situs statis di `out/`. Untuk melihatnya secara lokal, jika Python 3 tersedia, jalankan `python3 -m http.server 8000 --directory out` dan buka [localhost:8000](http://localhost:8000).
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Untuk menyiapkan paket hosting, jalankan `npm run build:site`. Skrip membangun ulang situs, menyalin aset ke `dist/client/`, dan menempatkan Worker di `dist/server/index.js`. Worker meneruskan permintaan halaman dan aset ke binding `ASSETS`.
